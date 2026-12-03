@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arcadium Reviews · Every Google review, answered</title>
+  <meta name="description" content="AI writes and posts your Google review replies. The 1 and 2 star ones wait for your OK. $125/mo per Google Business Profile, unlimited replies.">
+  <meta name="theme-color" content="#0B1F4B">
+
+  <meta property="og:title" content="Arcadium Reviews · Every Google review, answered">
+  <meta property="og:description" content="AI writes and posts your replies. The 1 and 2 star ones wait for your OK.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-840.webp">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preload" href="assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-tight-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="preload" as="image" href="assets/img/hero-840.webp" imagesrcset="assets/img/hero-420.webp 420w, assets/img/hero-640.webp 640w, assets/img/hero-840.webp 840w" imagesizes="(max-width: 640px) min(70vw, 300px), (max-width: 1440px) calc((100vw - 2 * clamp(16px, 5.5vw, 80px)) * 0.328), 420px" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Hide animated elements before first paint, only when motion is allowed. main.js removes this if GSAP can't load. -->
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) document.documentElement.classList.add('motion');
+      // Safety net: never leave content hidden.
+      setTimeout(function () { if (!window.__arcadiumAnimated) document.documentElement.classList.remove('motion'); }, 3500);
+    })();
+  </script>
+</head>
+<body>
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-logo" viewBox="0 0 708 422">
+      <path d="M0 416 L380 12 Q390 0 406 0 L694 0 L570 126 L348 126 C322 126 306 140 302 166 L293 232 Q291 240 286 246 L122 416 Z"/>
+      <path d="M186 418 L402 177 Q412 166 426 166 L706 166 L606 266 L374 266 L240 418 Z"/>
+      <path d="M340 422 L418 321 Q426 311 440 311 L708 311 L598 422 Z"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path class="i-plus-v" d="M12 6v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <div class="announce">
+    <svg class="announce__logo" width="22" height="13" aria-hidden="true"><use href="#i-logo"/></svg>
+    <p>AI replies to every Google review. <strong>You approve the 1–2 star ones.</strong></p>
+  </div>
+
+  <header class="site-header" data-header>
+    <div class="nav-wrap" data-nav-wrap>
+      <nav class="nav" aria-label="Primary" data-nav>
+        <a class="brand" href="#top" aria-label="Arcadium Reviews, back to top">
+          <span class="brand__mark"><svg width="28" height="17" aria-hidden="true"><use href="#i-logo"/></svg></span>
+          <span class="brand__name">Arcadium <span>Reviews</span></span>
+        </a>
+
+        <ul class="nav__links" id="nav-links" data-nav-links>
+          <li><a class="nav__link" href="#how-it-works" data-nav-link>How it works</a></li>
+          <li><a class="nav__link" href="#pricing" data-nav-link>Pricing <span class="nav__badge">$125/mo</span></a></li>
+          <li><a class="nav__link" href="#faq" data-nav-link>FAQ</a></li>
+          <li class="nav__indicator" aria-hidden="true" data-nav-indicator>
+            <svg width="30" height="5" viewBox="0 0 30 5"><path d="M5 0H30L25 5H0Z"/></svg>
+          </li>
+        </ul>
+
+        <a class="btn btn--nav" href="#book-a-call">
+          <span>Book a call</span>
+          <span class="btn__icon"><svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </a>
+
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+          <span class="sr-only">Open menu</span>
+          <span class="nav__toggle-bar"></span>
+          <span class="nav__toggle-bar"></span>
+        </button>
+      </nav>
+
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <ul>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#pricing">Pricing <span class="nav__badge">$125/mo</span></a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn--primary btn--block" href="#book-a-call">
+          Book a call <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero__intro">
+        <p class="pill" data-hero-item>
+          <span class="pill__tag">1–2 STARS</span>
+          <span>Always wait for your approval</span>
+        </p>
+        <h1 class="hero__title display" id="hero-title" data-split>Every Google review, answered.</h1>
+        <p class="hero__lede" data-hero-item>AI writes and posts your replies. The 1 and 2 star ones wait for your OK.</p>
+        <div class="hero__cta" data-hero-item>
+          <a class="btn btn--dark btn--lg" href="#book-a-call">Book a call <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="hero__note">$125/mo per Google Business Profile, unlimited replies</p>
+        </div>
+      </div>
+
+      <div class="hero-stage" data-hero-stage>
+        <svg class="hero-stage__grid" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true" data-stage-grid>
+          <path d="M0.5 0V520M64 0V520M128 0V520M192 0V520M256 0V520M320 0V520M384 0V520M448 0V520M512 0V520M576 0V520M640 0V520M704 0V520M768 0V520M832 0V520M896 0V520M960 0V520M1024 0V520M1088 0V520M1152 0V520M1216 0V520M1279.5 0V520"/>
+          <path d="M0 0.5H1280M0 64H1280M0 128H1280M0 192H1280M0 256H1280M0 320H1280M0 384H1280M0 448H1280M0 512H1280"/>
+        </svg>
+        <svg class="hero-stage__tri" viewBox="0 0 300 440" aria-hidden="true" data-stage-shape><path d="M70 0L300 300L0 440Z"/></svg>
+        <svg class="hero-stage__stripes" viewBox="0 0 300 470" aria-hidden="true" data-stage-shape><path d="M150 0L182 18L32 470H0Z M210 34L242 52L92 470H60Z M270 68L300 86L152 470H120Z"/></svg>
+        <div class="hero-stage__square" aria-hidden="true" data-stage-shape></div>
+
+        <figure class="hero-stage__photo" data-stage-photo>
+          <img src="assets/img/hero-840.webp" srcset="assets/img/hero-420.webp 420w, assets/img/hero-640.webp 640w, assets/img/hero-840.webp 840w" sizes="(max-width: 640px) min(70vw, 300px), (max-width: 1440px) calc((100vw - 2 * clamp(16px, 5.5vw, 80px)) * 0.328), 420px" width="840" height="1040" fetchpriority="high" decoding="async" alt="Smiling business owner in a suit checking review replies on his phone in a bright office">
+        </figure>
+
+        <div class="review-card review-card--good" data-stage-card>
+          <div class="stars" role="img" aria-label="5 out of 5 stars">
+            <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg>
+          </div>
+          <p class="review-card__quote">“Quick, friendly and easy to deal with.”</p>
+          <p class="review-card__foot status status--ok">
+            <span class="status__dot"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span>
+            AI reply posted
+          </p>
+        </div>
+
+        <div class="review-card review-card--bad" data-stage-card>
+          <div class="review-card__head">
+            <div class="stars" role="img" aria-label="2 out of 5 stars">
+              <svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg>
+            </div>
+            <span class="review-card__flag">AI draft ready</span>
+          </div>
+          <p class="review-card__quote">“Took longer than I was told.”</p>
+          <div class="review-card__foot review-card__foot--split">
+            <strong>Waiting for your OK</strong>
+            <span class="mini-btn">Approve</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST STRIP ============ -->
+    <section class="trust" aria-label="Our promises">
+      <ul class="container trust__list" data-stagger>
+        <li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg>You approve every 1–2 star reply</li>
+        <li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-clock"/></svg>Month-to-month, cancel anytime</li>
+        <li><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-lock"/></svg>You stay owner of your Google profile</li>
+      </ul>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="problem section" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="problem-panel" data-reveal-panel>
+          <figure class="problem-panel__photo" data-parallax-photo>
+            <img src="assets/img/problem-1280.webp" srcset="assets/img/problem-768.webp 768w, assets/img/problem-1280.webp 1280w, assets/img/problem-1920.webp 1920w, assets/img/problem-2560.webp 2560w" sizes="(max-width: 1440px) calc(100vw - 2 * clamp(16px, 5.5vw, 80px)), 1280px" width="2560" height="1280" loading="lazy" decoding="async" alt="Tired shop owner working late at a desk lamp, phone in hand">
+          </figure>
+          <div class="problem-panel__fade" aria-hidden="true"></div>
+          <div class="problem-panel__copy" data-stagger>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>The problem</p>
+            <h2 class="display display--xl" id="problem-title">Reviews keep coming. <em>Replies fall behind.</em></h2>
+            <p class="problem-panel__lede">Customers read how you reply. After a full day of running the business, the reply queue is the first thing to slip.</p>
+          </div>
+          <ul class="problem-panel__chips" aria-label="Examples of unanswered reviews" data-stagger>
+            <li class="glass-chip"><span class="stars stars--sm" role="img" aria-label="5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>No reply yet</li>
+            <li class="glass-chip"><span class="stars stars--sm stars--glass" role="img" aria-label="2 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span>No reply yet</li>
+            <li class="glass-chip"><span class="stars stars--sm stars--glass" role="img" aria-label="4 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span>No reply yet</li>
+          </ul>
+        </div>
+
+        <ul class="problem-cards" data-stagger>
+          <li class="p-card">
+            <div class="p-card__top">
+              <span class="icon-tile" data-icon><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+              <span class="p-card__num" aria-hidden="true">01</span>
+            </div>
+            <h3 class="p-card__title">Silence reads as not listening.</h3>
+            <p class="p-card__text">Unanswered reviews tell new customers nobody's listening.</p>
+          </li>
+          <li class="p-card">
+            <div class="p-card__top">
+              <span class="icon-tile" data-icon><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9.5V13l2.5 1.5M10 3h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="p-card__num" aria-hidden="true">02</span>
+            </div>
+            <h3 class="p-card__title">Rushed replies feel like an afterthought.</h3>
+            <p class="p-card__text">Copy-pasted answers can do as little as none.</p>
+          </li>
+          <li class="p-card">
+            <div class="p-card__top">
+              <span class="icon-tile" data-icon><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v4M12 15.5h.01" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+              <span class="p-card__num" aria-hidden="true">03</span>
+            </div>
+            <h3 class="p-card__title">Bad reviews need extra care.</h3>
+            <p class="p-card__text">And they're the hardest to answer calmly. <strong>That's why you approve them.</strong></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="hiw section" id="how-it-works" aria-labelledby="hiw-title">
+      <div class="container">
+        <header class="section-head section-head--center" data-stagger>
+          <p class="eyebrow"><span class="eyebrow__dot"></span>How it works</p>
+          <h2 class="display display--xl" id="hiw-title">Set up once.<br><em>Replies run on their own.</em></h2>
+          <p class="section-head__lede">After setup, you only step in for 1 and 2 star reviews.</p>
+        </header>
+
+        <div class="hiw-media" data-reveal-panel>
+          <figure class="hiw-media__photo" data-parallax-photo>
+            <img src="assets/img/how-it-works-1280.webp" srcset="assets/img/how-it-works-768.webp 768w, assets/img/how-it-works-1280.webp 1280w, assets/img/how-it-works-1920.webp 1920w, assets/img/how-it-works-2560.webp 2560w" sizes="(max-width: 1440px) calc(100vw - 2 * clamp(16px, 5.5vw, 80px)), 1280px" width="2560" height="1440" loading="lazy" decoding="async" alt="Relaxed business owner smiling at his phone by a sunny office window">
+          </figure>
+          <div class="hiw-media__overlay">
+            <div class="notif" data-float>
+              <div class="notif__head">
+                <span class="notif__avatar"><svg width="22" height="13" aria-hidden="true"><use href="#i-logo"/></svg></span>
+                <div>
+                  <p class="notif__app">Arcadium Reviews</p>
+                  <p class="notif__meta">New 2 star review · AI draft ready</p>
+                </div>
+              </div>
+              <p class="notif__body">“We're sorry about the wait. Please contact us so we can make it right.”</p>
+              <div class="notif__actions">
+                <span class="mini-btn mini-btn--blue mini-btn--grow">Approve and post</span>
+                <span class="mini-btn mini-btn--ghost">Edit</span>
+              </div>
+            </div>
+            <p class="caption-chip">
+              <span class="caption-chip__dot"><svg width="10" height="10" aria-hidden="true"><use href="#i-check"/></svg></span>
+              Everything else was answered automatically
+            </p>
+          </div>
+        </div>
+
+        <ol class="steps" data-stagger>
+          <li class="step">
+            <div class="step__visual">
+              <p class="micro-label">Your reply style</p>
+              <div class="tags">
+                <span class="tag tag--dark">Friendly</span><span class="tag">Short</span><span class="tag">Thank by name</span><span class="tag">Never mention pricing</span>
+              </div>
+            </div>
+            <div class="step__body">
+              <div class="step__meta"><span class="step__num" aria-hidden="true">01</span><span class="badge">Together</span></div>
+              <h3 class="step__title">Book a call</h3>
+              <p class="step__text">We learn your business and how you want to sound.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__visual">
+              <p class="micro-label">Google profile · People</p>
+              <div class="person"><span class="person__who"><span class="person__avatar"></span>You</span><span class="person__role">Owner</span></div>
+              <div class="person person--active"><span class="person__who"><span class="person__avatar person__avatar--brand"><svg width="14" height="9" aria-hidden="true"><use href="#i-logo"/></svg></span>Arcadium</span><span class="person__role">Manager</span></div>
+            </div>
+            <div class="step__body">
+              <div class="step__meta"><span class="step__num" aria-hidden="true">02</span><span class="badge">You, once</span></div>
+              <h3 class="step__title">Add us as manager</h3>
+              <p class="step__text">On your Google profile. You stay the owner.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step__visual">
+              <div class="mini-review">
+                <span class="stars stars--sm" role="img" aria-label="5 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+                <p>Thanks so much for the kind words. We're glad it went well.</p>
+              </div>
+              <p class="status status--ok status--sm">
+                <span class="status__dot"><svg width="12" height="12" aria-hidden="true"><use href="#i-check"/></svg></span>
+                AI reply posted automatically
+              </p>
+            </div>
+            <div class="step__body">
+              <div class="step__meta"><span class="step__num" aria-hidden="true">03</span><span class="badge badge--green">Automatic</span></div>
+              <h3 class="step__title">AI replies for you</h3>
+              <p class="step__text">3 to 5 star reviews get a reply in your tone.</p>
+            </div>
+          </li>
+          <li class="step step--featured">
+            <div class="step__visual step__visual--dark">
+              <div class="mini-review mini-review--dark">
+                <div class="mini-review__head">
+                  <span class="stars stars--sm stars--navy" role="img" aria-label="2 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span>
+                  <span class="mini-review__flag">AI draft</span>
+                </div>
+                <p>We're sorry about the wait. Please contact us so we can make it right.</p>
+              </div>
+              <div class="mini-actions"><span class="mini-btn mini-btn--blue">Approve</span><span class="mini-btn mini-btn--ghost-dark">Edit</span></div>
+            </div>
+            <div class="step__body">
+              <div class="step__meta"><span class="step__num" aria-hidden="true">04</span><span class="badge badge--blue">You approve</span></div>
+              <h3 class="step__title">OK the hard ones</h3>
+              <p class="step__text">1 and 2 star replies post only after you approve.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="ai-bar" data-reveal>
+          <div class="ai-bar__copy">
+            <span class="ai-bar__badge" aria-hidden="true">AI</span>
+            <p><strong>Replies are written by AI, not by people.</strong> You can read every one on your profile.</p>
+          </div>
+          <a class="btn btn--light" href="#book-a-call">Book a call <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAFEGUARD ============ -->
+    <section class="safeguard section" aria-labelledby="safeguard-title">
+      <div class="container safeguard__grid">
+        <div class="safeguard__media" data-reveal-panel>
+          <figure class="safeguard__photo" data-parallax-photo>
+            <img src="assets/img/safeguard-900.webp" srcset="assets/img/safeguard-600.webp 600w, assets/img/safeguard-900.webp 900w, assets/img/safeguard-1200.webp 1200w" sizes="(max-width: 900px) min(calc(100vw - 32px), 600px), (max-width: 1100px) 45vw, 600px" width="1200" height="1600" loading="lazy" decoding="async" alt="Business owner reviewing a reply draft on his phone in a dim, warm-lit office">
+          </figure>
+          <div class="safeguard__fade" aria-hidden="true"></div>
+          <div class="held-card" data-float>
+            <div class="held-card__head">
+              <span class="held-card__title">
+                <span class="stars stars--sm" role="img" aria-label="2 stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg><svg class="off"><use href="#i-star"/></svg></span>
+                Reply held for you
+              </span>
+              <span class="soft-badge">Not posted</span>
+            </div>
+            <div class="notif__actions">
+              <span class="mini-btn mini-btn--blue mini-btn--grow">Approve and post</span>
+              <span class="mini-btn mini-btn--ghost">Edit</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="safeguard__copy">
+          <div data-stagger>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__dot"></span>Negative-review safeguard</p>
+            <h2 class="display display--lg" id="safeguard-title">Your 1 and 2 star replies <em>never post without you.</em></h2>
+            <p class="safeguard__lede">The AI drafts a reply and sends it to you. Approve it, edit it or skip it. Nothing goes live without you.</p>
+          </div>
+
+          <ol class="flow" data-flow>
+            <li class="flow__step">
+              <span class="flow__marker"><span class="flow__num">1</span><span class="flow__line"></span></span>
+              <span class="flow__body"><strong>A 1 or 2 star review comes in</strong><span>Nothing is posted automatically.</span></span>
+            </li>
+            <li class="flow__step">
+              <span class="flow__marker"><span class="flow__num">2</span><span class="flow__line"></span></span>
+              <span class="flow__body"><strong>AI drafts a reply</strong><span>Calm, specific and in your tone.</span></span>
+            </li>
+            <li class="flow__step flow__step--active">
+              <span class="flow__marker"><span class="flow__num">3</span><span class="flow__line"></span></span>
+              <span class="flow__body"><strong>You approve or edit it</strong><span>Or decide not to reply at all.</span></span>
+            </li>
+            <li class="flow__step">
+              <span class="flow__marker"><span class="flow__num">4</span></span>
+              <span class="flow__body"><strong>The reply is posted</strong><span>Only after you say so.</span></span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section class="pricing section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container pricing__inner">
+        <div class="pricing__head" data-stagger>
+          <p class="pill pill--outline"><span class="eyebrow__dot"></span>Pricing · Monthly plan</p>
+          <h2 class="price" id="pricing-title">
+            <span class="sr-only">$125 per month</span>
+            <span class="price__amount" aria-hidden="true">$<span data-count="125">125</span></span>
+            <span class="price__per" aria-hidden="true">/month</span>
+          </h2>
+          <p class="pricing__sub">$125/mo per Google Business Profile, unlimited replies</p>
+          <p class="pricing__terms">Billed monthly · No contract · Cancel anytime</p>
+          <a class="btn btn--primary btn--xl" href="#book-a-call">Book a call <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+
+        <ul class="features" data-stagger>
+          <li><span class="icon-tile icon-tile--sm" data-icon><svg width="20" height="20" aria-hidden="true"><use href="#i-chat"/></svg></span>AI replies to every new review</li>
+          <li><span class="icon-tile icon-tile--sm" data-icon><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 014 4v4a4 4 0 01-8 0V7a4 4 0 014-4zM6 11a6 6 0 0012 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Tone set up for your business on the first call</li>
+          <li><span class="icon-tile icon-tile--sm icon-tile--solid" data-icon><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Your approval on every 1–2 star reply</li>
+          <li><span class="icon-tile icon-tile--sm" data-icon><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Month-to-month, no contract, cancel anytime</li>
+          <li><span class="icon-tile icon-tile--sm" data-icon><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0112 0c0 5.5-6 11-6 11z M12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>One location or many: each Google Business Profile is billed separately</li>
+        </ul>
+
+        <div class="multi" data-reveal>
+          <span class="multi__icon" data-icon><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21s-5-4.3-5-8.6A5 5 0 0113 12.4C13 16.7 8 21 8 21z M16 3a5 5 0 015 5c0 4.3-5 8.6-5 8.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="12.4" r="1.8" fill="currentColor"/></svg></span>
+          <div class="multi__copy">
+            <h3>Running <em>more than one</em> location?</h3>
+            <p>Each Google Business Profile is its own plan. We'll walk through setup on the call.</p>
+            <p class="tbc">[Setup fee and multi-profile pricing to be confirmed]</p>
+          </div>
+          <a class="btn btn--dark btn--pill" href="#book-a-call">Book a call <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Decorative floating cards (wide screens only) -->
+      <div class="float-card float-card--left" aria-hidden="true" data-drift="-1">
+        <div class="float-card__head"><span class="txt-stars">★★★★★</span><span class="float-card__src">Google review</span></div>
+        <p class="float-card__quote">“Quick, friendly and easy to work with.”</p>
+        <div class="float-card__reply">
+          <p class="float-card__posted"><span></span>AI reply · Posted</p>
+          <p>Thank you! We're glad it was easy. See you next time.</p>
+        </div>
+      </div>
+      <div class="float-chip" aria-hidden="true" data-drift="1">
+        <svg width="14" height="14"><use href="#i-check"/></svg>Unlimited replies included
+      </div>
+      <div class="float-card float-card--right" aria-hidden="true" data-drift="1">
+        <div class="float-card__head"><span class="txt-stars">★★<span>★★★</span></span><span class="soft-badge soft-badge--sm">Not posted</span></div>
+        <p class="float-card__title">AI draft ready for you</p>
+        <p class="float-card__text">“We're sorry about your visit. Please reach out so we can make it right.”</p>
+        <div class="notif__actions"><span class="mini-btn mini-btn--blue mini-btn--grow">Approve and post</span><span class="mini-btn mini-btn--ghost">Edit</span></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <div data-stagger>
+            <p class="pill pill--outline"><span class="eyebrow__dot"></span>FAQ</p>
+            <h2 class="display display--lg" id="faq-title">Questions <em>worth asking.</em></h2>
+            <p class="faq__lede">Straight answers about the AI, your approvals and your Google profile.</p>
+          </div>
+          <div class="faq__media" data-reveal-panel>
+            <figure class="faq__photo" data-parallax-photo>
+              <img src="assets/img/faq-600.webp" srcset="assets/img/faq-400.webp 400w, assets/img/faq-600.webp 600w, assets/img/faq-800.webp 800w" sizes="(max-width: 760px) min(calc(100vw - 32px), 420px), 400px" width="800" height="1120" loading="lazy" decoding="async" alt="Friendly business owner on a phone call, smiling">
+            </figure>
+            <div class="faq__fade" aria-hidden="true"></div>
+            <div class="curious" data-float>
+              <div class="curious__head">
+                <span class="curious__icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                <div><p class="curious__title">Still curious?</p><p class="curious__text">Ask us anything on the call.</p></div>
+              </div>
+              <a class="btn btn--dark btn--block" href="#book-a-call">Book a call <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion" data-accordion data-stagger>
+          <div class="acc is-open">
+            <h3 class="acc__heading">
+              <button class="acc__btn" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+                <span class="acc__num" aria-hidden="true">01</span>
+                <span class="acc__q">What happens with negative reviews?</span>
+                <span class="acc__icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus-v" d="M12 6v12"/><path d="M6 12h12"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
+              <div class="acc__inner acc__inner--split">
+                <p>1 and 2 star replies are never posted on their own. The AI drafts one and sends it to you. <strong>Approve it, edit it or skip it.</strong></p>
+                <div class="acc-demo" aria-hidden="true">
+                  <div class="acc-demo__head"><span class="txt-stars txt-stars--sm">★★<span>★★★</span></span><span class="soft-badge soft-badge--sm">Waiting for you</span></div>
+                  <span class="skeleton" style="width:84%"></span>
+                  <span class="skeleton" style="width:64%"></span>
+                  <div class="notif__actions"><span class="mini-btn mini-btn--blue mini-btn--grow mini-btn--xs">Approve</span><span class="mini-btn mini-btn--ghost mini-btn--xs">Edit</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <h3 class="acc__heading">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+                <span class="acc__num" aria-hidden="true">02</span>
+                <span class="acc__q">Will AI replies sound robotic?</span>
+                <span class="acc__icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus-v" d="M12 6v12"/><path d="M6 12h12"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="faq-a2" role="region" aria-labelledby="faq-q2" hidden>
+              <div class="acc__inner"><p>No. On the first call we set the tone for your business: how friendly, how short, whether to thank people by name and what never to mention. Every reply follows that style.</p></div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <h3 class="acc__heading">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+                <span class="acc__num" aria-hidden="true">03</span>
+                <span class="acc__q">I have more than one location. How does that work?</span>
+                <span class="acc__icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus-v" d="M12 6v12"/><path d="M6 12h12"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="faq-a3" role="region" aria-labelledby="faq-q3" hidden>
+              <div class="acc__inner"><p>Each Google Business Profile is its own plan at $125/mo with unlimited replies. We'll walk through setup for every location on the call. <span class="tbc">[Multi-profile pricing to be confirmed]</span></p></div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <h3 class="acc__heading">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+                <span class="acc__num" aria-hidden="true">04</span>
+                <span class="acc__q">How do you get access to my Google profile?</span>
+                <span class="acc__icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus-v" d="M12 6v12"/><path d="M6 12h12"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="faq-a4" role="region" aria-labelledby="faq-q4" hidden>
+              <div class="acc__inner"><p>You add Arcadium as a manager on your Google Business Profile. You stay the owner and can remove us at any time.</p></div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <h3 class="acc__heading">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+                <span class="acc__num" aria-hidden="true">05</span>
+                <span class="acc__q">Can I cancel?</span>
+                <span class="acc__icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus-v" d="M12 6v12"/><path d="M6 12h12"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="faq-a5" role="region" aria-labelledby="faq-q5" hidden>
+              <div class="acc__inner"><p>Yes. It's billed monthly with no contract, so you can cancel anytime.</p></div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <h3 class="acc__heading">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+                <span class="acc__num" aria-hidden="true">06</span>
+                <span class="acc__q">How quickly are reviews answered? <span class="tbc-chip">[Turnaround to be confirmed]</span></span>
+                <span class="acc__icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus-v" d="M12 6v12"/><path d="M6 12h12"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="faq-a6" role="region" aria-labelledby="faq-q6" hidden>
+              <div class="acc__inner"><p>3 to 5 star reviews are answered automatically. 1 and 2 star replies are posted as soon as you approve them. <span class="tbc">[Turnaround to be confirmed]</span></p></div>
+            </div>
+          </div>
+
+          <div class="acc">
+            <h3 class="acc__heading">
+              <button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+                <span class="acc__num" aria-hidden="true">07</span>
+                <span class="acc__q">What do I need to do after setup?</span>
+                <span class="acc__icon"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="i-plus-v" d="M12 6v12"/><path d="M6 12h12"/></svg></span>
+              </button>
+            </h3>
+            <div class="acc__panel" id="faq-a7" role="region" aria-labelledby="faq-q7" hidden>
+              <div class="acc__inner"><p>Only approve, edit or skip the 1 and 2 star replies we send you. Everything else is answered automatically.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="final" id="book-a-call" aria-labelledby="final-title">
+      <div class="final__panel" data-final>
+        <div class="final__grid" aria-hidden="true"></div>
+        <div class="final__squares" aria-hidden="true">
+          <span style="--x:128;--y:76;--s:64;--c:var(--c-sky-300)"></span>
+          <span style="--x:64;--y:140;--s:64;--c:var(--c-blue)"></span>
+          <span style="--x:128;--y:140;--s:64;--c:var(--c-navy)"></span>
+          <span style="--x:256;--y:204;--s:32;--c:var(--c-sky-400)"></span>
+          <span class="r" style="--x:1216;--y:140;--s:64;--c:var(--c-sky-300)"></span>
+          <span class="r" style="--x:1280;--y:140;--s:64;--c:var(--c-blue)"></span>
+          <span class="r" style="--x:1280;--y:76;--s:64;--c:var(--c-navy)"></span>
+          <span class="r" style="--x:1120;--y:268;--s:32;--c:var(--c-blue)"></span>
+          <span class="b" style="--x:64;--y:524;--s:64;--c:var(--c-navy)"></span>
+          <span class="b" style="--x:128;--y:588;--s:64;--c:var(--c-sky-400)"></span>
+        </div>
+        <svg class="final__stripes" viewBox="0 0 300 520" aria-hidden="true"><path d="M150 0L182 18L32 520H0Z M210 34L242 52L92 520H60Z M270 68L300 86L152 520H120Z"/></svg>
+
+        <div class="final__content" data-stagger>
+          <p class="pill pill--shadow"><span class="pill__tag pill__tag--stars">★★★★★</span><span>Every review, answered</span></p>
+          <h2 class="display display--xxl" id="final-title">Stop letting<br><em>reviews wait.</em></h2>
+          <p class="final__lede">We'll look at your Google profile together and show you how it works.</p>
+          <div class="final__cta">
+            <a class="btn btn--dark btn--xl" href="#book-a-call">Book a call <svg width="18" height="18" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <p class="tbc">[Book a call link to be confirmed]</p>
+          </div>
+        </div>
+
+        <ul class="final__trust" data-reveal>
+          <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg>$125/mo per Google Business Profile, unlimited replies</li>
+          <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg>You approve every 1–2 star reply</li>
+          <li><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg>Month-to-month, cancel anytime</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__grid-bg" aria-hidden="true"></div>
+    <div class="footer__squares" aria-hidden="true"><span class="fs1"></span><span class="fs2"></span><span class="fs3"></span><span class="fs4"></span></div>
+
+    <div class="container footer__top">
+      <div class="footer__brand" data-stagger>
+        <a class="footer__logo" href="#top">
+          <svg width="44" height="26" aria-hidden="true"><use href="#i-logo"/></svg>
+          <span>Arcadium Reviews</span>
+        </a>
+        <p class="footer__tagline">Every Google review, <em>answered.</em></p>
+        <p class="footer__text">Replies are written by AI. Your 1 and 2 star replies post only after you approve them.</p>
+      </div>
+
+      <nav class="footer__cols" aria-label="Footer" data-stagger>
+        <div>
+          <p class="footer__label">Product</p>
+          <ul>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__label">The plan</p>
+          <ul>
+            <li>$125/mo per profile</li>
+            <li>Unlimited replies</li>
+            <li>Cancel anytime</li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="footer__card" data-reveal>
+        <p class="footer__card-head"><span class="pill__tag pill__tag--stars pill__tag--sm">★★★★★</span>Ready when you are</p>
+        <p class="footer__card-title">See it on your own Google profile.</p>
+        <a class="btn btn--dark btn--block" href="#book-a-call">Book a call <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="tbc tbc--center">[Book a call link to be confirmed]</p>
+      </div>
+    </div>
+
+    <p class="footer__wordmark" aria-hidden="true" data-wordmark>Arcadium<em> Reviews</em></p>
+
+    <div class="footer__bar">
+      <div class="container footer__bar-inner">
+        <p>© 2026 Arcadium Reviews</p>
+        <p class="footer__note"><span class="eyebrow__dot"></span>Replies written by AI · You stay owner of your Google profile</p>
+        <a class="footer__top-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
