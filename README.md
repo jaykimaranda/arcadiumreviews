@@ -45,9 +45,12 @@ The hero composition scales proportionally from the 1280×560 artboard (containe
 - Safeguard flow draws step by step, the price counts up, final-CTA squares pop in, footer wordmark rises letter by letter.
 - `prefers-reduced-motion: reduce` turns all of it off. If GSAP can't load, every element is shown immediately.
 
+## Booking
+
+Every "Book a call" button opens the Calendly page https://calendly.com/arandamediaph/arcadium-reviews in a new tab.
+
 ## Still to confirm (shown in amber on the page, as in the design)
 
-- Book a call link (all CTAs currently jump to the final CTA section `#book-a-call`)
 - Setup fee and multi-profile pricing
 - Review turnaround time
 - FAQ answers 02–07 were written from the page copy; the design only had answer 01.
