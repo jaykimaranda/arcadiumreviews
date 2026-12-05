@@ -1,0 +1,13 @@
+{
+  // Static site served by Cloudflare Workers Static Assets. No build step.
+  "name": "arcadiumreviews",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    // Serve /about for about.html, like Vercel's cleanUrls.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Lets Workers Builds run `npx wrangler preview` for non-production branches.
+  "previews": {}
+}
