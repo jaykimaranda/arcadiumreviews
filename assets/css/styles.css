@@ -248,6 +248,7 @@ svg { flex-shrink: 0; }
   background: var(--c-navy); color: var(--c-sky-100);
   font-size: 13px; line-height: 16px; text-align: center;
 }
+.announce[hidden] { display: none; }
 .announce__logo { fill: var(--c-sky-400); }
 .announce strong { color: #fff; font-weight: 600; }
 

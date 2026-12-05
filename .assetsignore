@@ -1,0 +1,9 @@
+# Files in the repo root that should not be served
+.git/
+.wrangler/
+.gitignore
+.assetsignore
+wrangler.jsonc
+vercel.json
+README.md
+node_modules/

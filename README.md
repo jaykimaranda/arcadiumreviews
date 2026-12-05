@@ -20,7 +20,10 @@ assets/js/main.js     Mobile menu, FAQ accordion, nav state + all GSAP motion
 assets/img/           Photos from Paper as responsive WebP sizes (name-WIDTH.webp)
 assets/fonts/         Inter, Inter Tight, Newsreader (latin, variable, trimmed weight ranges)
 assets/vendor/        gsap.min.js, ScrollTrigger.min.js (3.12.5)
-vercel.json           Long-cache headers for fonts/images/vendor
+wrangler.jsonc        Cloudflare Workers static-assets config (hosting)
+_headers              Cache and security headers (Cloudflare)
+.assetsignore         Repo files Cloudflare should not serve
+vercel.json           Same headers for Vercel (legacy host)
 ```
 
 ## Performance
